@@ -7,41 +7,86 @@ export function getStaticPaths() {
 }
 
 const { solution } = Astro.props;
+const canonical = new URL(solution.href, Astro.site ?? Astro.url.origin).href;
+const related = solutionPages.filter(item => solution.related.includes(item.slug));
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Service",
-  name: solution.title,
-  description: solution.text,
-  provider: { "@type": "Organization", name: "Kobi AI" },
-  areaServed: "TR"
+  name: solution.heading,
+  serviceType: solution.title,
+  url: canonical,
+  description: solution.description,
+  provider: { "@type": "Organization", name: "Kobi AI", url: Astro.site?.href },
+  areaServed: "TR",
+  isRelatedTo: related.map(item => ({
+    "@type": "Service", name: item.title, url: new URL(item.href, canonical).href
+  }))
 };
 ---
-<BaseLayout
-  title={`${solution.title} | Kobi AI`}
-  description={solution.text}
-  canonical={new URL(solution.href, Astro.site ?? Astro.url.origin).toString()}
->
+<BaseLayout title={`${solution.seoTitle} | Kobi AI`} description={solution.description} canonical={canonical}>
   <section class="page-hero">
     <div class="reveal-box">
-      <p>Hizmetlerimiz</p>
-      <h1>{solution.title}</h1>
+      <p><a href="/cozumler/">Hizmetlerimiz</a></p>
+      <h1>{solution.heading}</h1>
     </div>
   </section>
-    <section class="section solution-detail">
-      <div class="solution-detail-copy">
-        <p class="eyebrow">Kobi AI</p>
-        <h2>{solution.headline}</h2>
-        <p>{solution.text}</p>
-        <a class="button primary" href="/#iletisim">Hizmet Hakkında Görüşelim</a>
-      </div>
-      <div class="solution-benefits">
-        {solution.benefits.map((benefit) => (
-          <article>
-            <span></span>
+  <section class="section solution-detail">
+    <div class="solution-detail-copy">
+      <p class="eyebrow">Kobi AI</p>
+      <h2>{solution.headline}</h2>
+      <p>{solution.text}</p>
+      <a class="button primary" href="/#iletisim">Hizmet Hakkında Görüşelim</a>
+    </div>
+    <div class="solution-benefits">
+      {solution.benefits.map((benefit, index) => (
+        <article>
+          <span></span>
+          <div>
+            <h3>{solution.labels[index]}</h3>
             <p>{benefit}</p>
-          </article>
-        ))}
-      </div>
-    </section>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="section guide">
+    <div class="solution-content">
+      <h2>{solution.how}</h2>
+      <p>{solution.process}</p>
+      <h2>{solution.who}</h2>
+      <p>{solution.audience}</p>
+      <aside>
+        <p class="eyebrow">Örnek senaryo</p>
+        <h2>{solution.exampleTitle}</h2>
+        <p>{solution.example}</p>
+      </aside>
+      <h2>Sık sorulan sorular</h2>
+      {solution.faq.map(([question, answer]) => (
+        <details>
+          <summary><h3>{question}</h3></summary>
+          <p>{answer}</p>
+        </details>
+      ))}
+      <h2>İlgili hizmetler</h2>
+      <nav aria-label="İlgili hizmetler">
+        {related.map(item => <a href={item.href}>{item.title} →</a>)}
+      </nav>
+    </div>
+  </section>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 </BaseLayout>
+
+<style>
+  .solution-benefits h3 { margin: 0 0 6px; font-size: 19px; }
+  .guide { padding-top: 0; }
+  .guide .solution-content { max-width: 820px; }
+  .guide h2 { font-size: clamp(25px, 3vw, 34px); }
+  aside { margin: 40px 0; border-left: 4px solid var(--red); padding: 24px; background: var(--soft); }
+  aside h2 { margin-top: 12px; }
+  aside p { margin: 0; }
+  details { padding: 18px 0; border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; color: var(--red); }
+  summary h3 { display: inline; font-size: 19px; line-height: 1.5; }
+  nav { display: flex; flex-wrap: wrap; gap: 20px; }
+  nav a { color: var(--red); font-weight: 700; }
+</style>

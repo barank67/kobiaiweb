@@ -3,25 +3,25 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { solutionPages } from "../../data/site";
 ---
 <BaseLayout
-  title="Hizmetlerimiz | Kobi AI"
-  description="Kobi AI yapay zeka asistanlarımızın sunduğu satın alma, teklif hazırlama, üretim planlama, müşteri iletişimi ve iş takibi hizmetlerini inceleyin."
+  title="Yapay Zeka Hizmetlerimiz | Kobi AI"
+  description="Kobi AI bünyesindeki yapay zeka asistanlarının sunduğu satın alma, teklif hazırlama, üretim planlama, müşteri iletişimi ve iş takibi hizmetlerini inceleyin."
 >
   <section class="page-hero">
     <div class="reveal-box">
       <p>Hizmetlerimiz</p>
-      <h1>İşlerinizi yapay zeka asistanlarımıza bırakın</h1>
+      <h1>İşletmeler İçin Yapay Zeka Hizmetleri</h1>
     </div>
   </section>
   <section class="section">
     <div class="section-head">
       <p class="eyebrow">Kobi AI</p>
-      <h2>Asistanlarımız sizin için neler yapar?</h2>
+      <h2>Yapay zeka asistanlarımız sizin için neler yapar?</h2>
     </div>
     <div class="solution-grid">
       {solutionPages.map((item) => (
         <a class="solution-card solution-link" href={item.href}>
           <span></span>
-          <h2>{item.title}</h2>
+          <h3>{item.title}</h3>
           <p>{item.text}</p>
         </a>
       ))}

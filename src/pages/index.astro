@@ -5,7 +5,10 @@ import { fallbackBlogImage, homeBlogPosts } from "../data/blog";
 
 const questionColumns = [yesQuestions.slice(0, 8), yesQuestions.slice(8)];
 ---
-<BaseLayout title="Kobi AI | İşletmeler İçin Yapay Zeka Hizmetleri">
+<BaseLayout
+  title="KOBİ’ler İçin Yapay Zeka Asistanları ve Hizmetleri | Kobi AI"
+  description="KOBİ’ler için yapay zeka hizmetleri. Yapay zeka asistanlarımız satın alma ihtiyaçlarınızı belirlesin, tekliflerinizi hazırlasın ve üretiminizi planlasın."
+>
   <section class="hero">
     <div class="hero-copy">
       <p class="eyebrow">KOBİ’ler için yapay zeka hizmetleri</p>
@@ -35,7 +38,7 @@ const questionColumns = [yesQuestions.slice(0, 8), yesQuestions.slice(8)];
 
   <section class="home-intro">
     <div class="narrow-copy">
-      <h2>Ne Yapıyoruz?</h2>
+      <h2>KOBİ’ler için yapay zeka hizmetleri</h2>
       <p>
         Kobi AI bünyesinde çalışan yapay zeka asistanlarımız günlük işlerinizi takip eder. Örneğin yeni bir sipariş geldiğinde stoklarınızı kontrol eder, eksik malzemeleri belirler ve satın alma listenizi hazırlar.
       </p>
@@ -44,7 +47,7 @@ const questionColumns = [yesQuestions.slice(0, 8), yesQuestions.slice(8)];
 
   <section class="focus-band">
     <div class="narrow-copy">
-      <h2>Asistanlarımız sizin için neler yapabilir?</h2>
+      <h2>Yapay zeka asistanlarımız sizin için neler yapabilir?</h2>
       <p>
         Müşterilerinizin sorularını yanıtlamaktan geciken işleri bildirmeye kadar, ekibinizin zamanını alan görevleri inceleyin.
       </p>
@@ -76,7 +79,7 @@ const questionColumns = [yesQuestions.slice(0, 8), yesQuestions.slice(8)];
     </figure>
     <div class="why-content">
       <div class="why-copy">
-        <h2>Neden KOBİ AI?</h2>
+        <h2>Neden Kobi AI?</h2>
         <p>
           Yapay zeka asistanlarımız birlikte çalışır. Satış ekibiniz bir müşteriye teslim tarihi verirken üretim kapasitenizi ve malzeme durumunuzu da hesaba katabilir.
         </p>
@@ -95,7 +98,7 @@ const questionColumns = [yesQuestions.slice(0, 8), yesQuestions.slice(8)];
   <section class="discovery-section">
     <div class="section-head">
       <p class="eyebrow">Kobi AI</p>
-      <h2>Nasıl çalışıyoruz?</h2>
+      <h2>Yapay zeka asistanlarımız nasıl çalışıyor?</h2>
     </div>
     <div class="discovery-grid">
       {discoveryItems.map((item) => (
@@ -110,7 +113,7 @@ const questionColumns = [yesQuestions.slice(0, 8), yesQuestions.slice(8)];
 
   <section class="questions-section">
     <div class="section-head">
-      <h2>Asistanlarımız hangi soruları yanıtlar?</h2>
+      <h2>Yapay zeka asistanlarımız hangi iş sorunlarını çözer?</h2>
     </div>
     <div class="questions-grid">
       {questionColumns.map((column, columnIndex) => (
@@ -129,7 +132,7 @@ const questionColumns = [yesQuestions.slice(0, 8), yesQuestions.slice(8)];
 
   <section class="testimonials-section">
     <div class="section-head">
-      <h2>Güven Duyulan İş Ortağı KOBİ AI Müşteri Görüşleri</h2>
+      <h2>Müşterilerimiz Kobi AI hakkında ne diyor?</h2>
     </div>
     <div class="testimonial-slider" aria-live="polite">
       {testimonials.map((item, index) => (
