@@ -192,14 +192,21 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
         <strong>Kobi AI Asistan</strong>
         <button type="button" aria-label="Chatbot'u kapat">×</button>
       </div>
-      <div class="chatbot-body">
-        <div class="chatbot-messages">
-          <p class="bot-message">Merhaba! Yapay zeka asistanlarımızın sizin için neler yapabileceğini anlatabilirim.</p>
+      <div class="chatbot-body" style="max-height: calc(100dvh - 180px); overflow-y: auto; grid-template-columns: minmax(0, 1fr)">
+        <div class="chatbot-messages" style="min-height: 0; max-height: min(380px, 40dvh); overflow-wrap: anywhere">
+          <p class="bot-message">Merhaba, ben Kobi AI'ın yapay zeka asistanıyım.
+
+Satın alma ihtiyaçlarınızı belirlemekten tekliflerinizi hazırlamaya, üretiminizi planlamaktan müşterilerinizin sorularını yanıtlamaya kadar birçok işi yapay zeka asistanlarımıza bırakabilirsiniz.
+
+İşletmenizde hangi işleri yapay zeka asistanlarımızın üstlenmesini istersiniz?</p>
         </div>
-        <div class="chatbot-actions" aria-label="Örnek sorular">
-          <button type="button" data-chat-prompt="Satın alma ihtiyaçlarımı nasıl belirlersiniz?">Satın alma ihtiyaçlarımı nasıl belirlersiniz?</button>
-          <button type="button" data-chat-prompt="Yapay zeka ajanlarınız tekliflerimi hazırlayabilir mi?">Yapay zeka ajanlarınız tekliflerimi hazırlayabilir mi?</button>
-          <button type="button" data-chat-prompt="Fazla stok yükünden nasıl kurtulurum?">Fazla stok yükünden nasıl kurtulurum?</button>
+        <div class="chatbot-actions" style="max-height: 23dvh; overflow-y: auto" aria-label="Örnek sorular">
+          <button type="button" data-chat-prompt="Yapay zeka asistanlarınız benim için neler yapabilir?">Yapay zeka asistanlarınız benim için neler yapabilir?</button>
+          <button type="button" data-chat-prompt="Satın alma ihtiyaçlarımı belirleyebilir misiniz?">Satın alma ihtiyaçlarımı belirleyebilir misiniz?</button>
+          <button type="button" data-chat-prompt="Tekliflerimi hazırlayabilir misiniz?">Tekliflerimi hazırlayabilir misiniz?</button>
+          <button type="button" data-chat-prompt="Fazla stok yükünden nasıl kurtulabilirim?">Fazla stok yükünden nasıl kurtulabilirim?</button>
+          <button type="button" data-chat-prompt="Üretim planımı yapabilir misiniz?">Üretim planımı yapabilir misiniz?</button>
+          <button type="button" data-chat-prompt="Hizmetlerinizden nasıl yararlanabilirim?">Hizmetlerinizden nasıl yararlanabilirim?</button>
         </div>
         <form class="chatbot-form">
           <input type="text" name="chat-message" autocomplete="off" placeholder="Mesajınızı yazın" aria-label="Chatbot mesajı" />
