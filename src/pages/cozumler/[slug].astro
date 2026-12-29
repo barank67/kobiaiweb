@@ -1,14 +1,12 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { solutionPages } from "../../data/site";
-import { normalizeEmbeddedHeadings } from "../../utils/seo";
 
 export function getStaticPaths() {
   return solutionPages.map((solution) => ({ params: { slug: solution.slug }, props: { solution } }));
 }
 
 const { solution } = Astro.props;
-const contentHtml = solution.contentHtml ? normalizeEmbeddedHeadings(solution.contentHtml) : null;
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Service",
@@ -24,24 +22,16 @@ const jsonLd = {
 >
   <section class="page-hero">
     <div class="reveal-box">
-      <p>Çözümlerimiz</p>
+      <p>Hizmetlerimiz</p>
       <h1>{solution.title}</h1>
     </div>
   </section>
-  {contentHtml ? (
-    <section class="section">
-      <article class="solution-content" set:html={contentHtml} />
-      <div class="solution-cta">
-        <a class="button primary" href="/#iletisim">Demo Planla</a>
-      </div>
-    </section>
-  ) : (
     <section class="section solution-detail">
       <div class="solution-detail-copy">
-        <p class="eyebrow">Agentic AI çözümü</p>
-        <h2>{solution.text}</h2>
-        <p>{solution.detail}</p>
-        <a class="button primary" href="/#iletisim">Demo Planla</a>
+        <p class="eyebrow">Kobi AI</p>
+        <h2>{solution.headline}</h2>
+        <p>{solution.text}</p>
+        <a class="button primary" href="/#iletisim">Hizmet Hakkında Görüşelim</a>
       </div>
       <div class="solution-benefits">
         {solution.benefits.map((benefit) => (
@@ -52,6 +42,5 @@ const jsonLd = {
         ))}
       </div>
     </section>
-  )}
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 </BaseLayout>

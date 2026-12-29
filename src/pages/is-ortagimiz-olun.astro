@@ -1,11 +1,12 @@
 ---
+import { solutions } from "../data/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const offerItems = [
-  "Kullanıma hazır, etkili ve ölçeklenebilir yapay zeka yazılımları",
+  "Yapay zeka asistanlarımızın sunduğu operasyonel hizmetler",
   "Satış ve tanıtım süreçlerinde ihtiyaç duyacağınız tüm materyaller",
   "Destekleyici eğitimler ve teknik bilgilendirmeler",
-  "Performansa dayalı kazanç modeli (komisyon / lisans paylaşımları)"
+  "Performansa dayalı kazanç modeli"
 ];
 
 const audienceItems = [
@@ -15,21 +16,14 @@ const audienceItems = [
   "Satış, pazarlama veya iş geliştirme deneyimi olan herkes"
 ];
 
-const serviceOptions = [
-  "Yapay Zeka İle Satın Alma Optimizasyonu",
-  "Yapay Zeka İle Karlılık Optimizasyonu",
-  "Akıllı Asistan",
-  "İş Akışı",
-  "Üretim Planlama",
-  "Yapay Zeka Danışmanlığı"
-];
+const serviceOptions = solutions.map(({ title }) => title);
 
 const contactEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? "";
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
 ---
 <BaseLayout
   title="İş Ortağımız Olun | Kobi AI"
-  description="Yapay zeka uygulamaları bayilik sistemi sayesinde girişimci ruhunuzu destekleyin ve yeni kazanç fırsatları keşfedin."
+  description="Kobi AI iş ortağı olun, müşterilerinizi yapay zeka asistanlarımızın sunduğu hizmetlerle tanıştırın."
   image="/assets/wp/2026/01/Kurumsal_Is_Ortagimiz_Olun-1-scaled.avif"
 >
   <section class="page-hero light-page-hero">
@@ -42,14 +36,12 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
   <section class="section partner-hero">
     <div class="partner-copy">
       <p class="eyebrow">Çözüm ortaklığı</p>
-      <h2>Yapay Zeka Çözümlerimizi Birlikte Daha Geniş Kitlelere Ulaştıralım</h2>
+      <h2>Müşterilerinizi yapay zeka asistanlarımızla tanıştırın</h2>
       <p>
-        Yapay zeka temelli yazılım çözümlerimiz; işletmelerin verimliliğini artırmak,
-        süreçleri optimize etmek ve dijital dönüşüm yolculuklarını hızlandırmak için tasarlanmıştır.
+        Yapay zeka asistanlarımız müşterilerinizin satın alma ihtiyaçlarını belirlesin, tekliflerini hazırlasın ve üretimlerini planlasın.
       </p>
       <p>
-        Eğer siz de bu teknolojileri kendi çevrenize tanıtmak, satışını gerçekleştirmek ve birlikte
-        büyümek isterseniz, sizi iş ortaklarımız arasında görmekten memnuniyet duyarız.
+        Müşterilerinizin ihtiyaçlarını birlikte değerlendirelim ve hangi işleri asistanlarımızın üstlenebileceğini belirleyelim.
       </p>
     </div>
     <figure class="partner-visual">
@@ -84,7 +76,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
       <p class="eyebrow">Başvuru formu</p>
       <h2>Hemen Bağlantıya Geçin</h2>
       <p>
-        Yapay zeka çözümlerimizin tanıtım ve satışını yapmak isterseniz, aşağıdaki formu doldurarak
+        Hizmetlerimizin tanıtım ve satışını yapmak isterseniz, aşağıdaki formu doldurarak
         bizimle iletişime geçebilirsiniz. Sizi tanımaktan ve birlikte çalışmaktan mutluluk duyarız.
       </p>
     </div>

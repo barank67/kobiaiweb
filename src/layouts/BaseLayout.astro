@@ -4,7 +4,7 @@ import "../styles/global.css";
 
 const {
   title = "Kobi AI",
-  description = "Şirketler için agentic AI, yapay zeka ajanları ve iş süreci otomasyonu çözümleri.",
+  description = "Kobi AI bünyesinde çalışan yapay zeka asistanlarımız satın alma ihtiyaçlarınızı belirlesin, tekliflerinizi hazırlasın ve üretiminizi planlasın.",
   image = "/assets/images/agentic-ai-bg.webp",
   type = "website",
   publishedTime,
@@ -112,7 +112,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
             decoding="async"
           />
         </a>
-        <p>Otonom AI ekipleri ve akıllı iş akışları.</p>
+        <p>Yapay zeka asistanlarımız sizin için çalışsın.</p>
         <div class="social-links">
           {socials.map((item) => (
             <a href={item.href} target="_blank" rel="noreferrer" aria-label={item.label}>
@@ -122,8 +122,8 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
           ))}
         </div>
       </div>
-      <nav class="footer-column footer-solutions" aria-label="Footer çözümler menüsü">
-        <h2>Çözümlerimiz</h2>
+      <nav class="footer-column footer-solutions" aria-label="Hizmetler menüsü">
+        <h2>Hizmetlerimiz</h2>
         {solutionPages.map((item) => <a href={item.href}>{item.title}</a>)}
       </nav>
       <div class="footer-column">
@@ -151,9 +151,9 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
         <button class="contact-close" type="button" aria-label="İletişim formunu kapat" data-contact-close>×</button>
         <div class="contact-copy">
           <p class="eyebrow">Bize Ulaşın</p>
-          <h2 id="contact-dialog-title">İşiniz İçin Doğru Çözümü Birlikte Keşfedelim</h2>
+          <h2 id="contact-dialog-title">Asistanlarımız hangi işlerinizi üstlensin?</h2>
           <p>
-            İhtiyacınızı paylaşın; yapay zeka çözümlerimizin işletmenizde nasıl değer üretebileceğini birlikte değerlendirelim.
+            Yapay zeka asistanlarımıza bırakmak istediğiniz işleri yazın. Hizmet kapsamını birlikte belirleyelim.
           </p>
         </div>
         <form id="demo-form" class="contact-form">
@@ -194,11 +194,11 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
       </div>
       <div class="chatbot-body">
         <div class="chatbot-messages">
-          <p class="bot-message">Merhaba, yapay zeka ajanları hakkında nasıl yardımcı olabilirim?</p>
+          <p class="bot-message">Merhaba! Yapay zeka asistanlarımızın sizin için neler yapabileceğini anlatabilirim.</p>
         </div>
         <div class="chatbot-actions" aria-label="Örnek sorular">
-          <button type="button" data-chat-prompt="Yapay Zeka kullanmaya nereden başlamalıyım?">Yapay Zeka kullanmaya nereden başlamalıyım?</button>
-          <button type="button" data-chat-prompt="Yapay Zeka işime nasıl katkı yapar?">Yapay Zeka işime nasıl katkı yapar?</button>
+          <button type="button" data-chat-prompt="Satın alma ihtiyaçlarımı nasıl belirlersiniz?">Satın alma ihtiyaçlarımı nasıl belirlersiniz?</button>
+          <button type="button" data-chat-prompt="Yapay zeka ajanlarınız tekliflerimi hazırlayabilir mi?">Yapay zeka ajanlarınız tekliflerimi hazırlayabilir mi?</button>
           <button type="button" data-chat-prompt="Fazla stok yükünden nasıl kurtulurum?">Fazla stok yükünden nasıl kurtulurum?</button>
         </div>
         <form class="chatbot-form">
@@ -394,7 +394,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
         demoForm?.addEventListener("submit", (event) => {
           event.preventDefault();
           if (!demoForm.reportValidity()) return;
-          submitContactForm(demoForm, formStatus, "Demo Talebi");
+          submitContactForm(demoForm, formStatus, "Hizmet Talebi");
         });
         document.addEventListener("keydown", (event) => {
           if (event.key === "Escape") setContactOpen(false);

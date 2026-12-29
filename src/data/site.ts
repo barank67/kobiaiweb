@@ -1,72 +1,89 @@
-import solutionsGenerated from "./solutions.generated.json";
-
-const solutionContentBySlug = new Map(solutionsGenerated.map((solution) => [solution.slug, solution]));
-
-const baseSolutionPages = [
+export const solutionPages = [
   {
-    title: "Satın Alma Süreçlerinde Tam Optimizasyon",
+    title: "Satın Alma ve Stok Yönetimi",
     slug: "yapay-zeka-ile-satin-alma",
-    text: "Stok, sipariş ve teslimat döngünüzü analiz ederek doğru zamanda doğru miktarda satın alma listeleri oluşturur, stok kaynaklı kayıpları azaltır.",
-    detail:
-      "Kobi AI, geçmiş tüketim verileri, mevsimsel trendler, tedarikçi performansı ve üretim planlarını birlikte değerlendirerek satın alma ekipleri için uygulanabilir sipariş önerileri üretir.",
-    benefits: ["Stok fazlası ve stok yokluğu riskini azaltır", "Tedarikçi tekliflerini karşılaştırmayı hızlandırır", "Satın alma kararlarını ölçülebilir veriye bağlar"]
+    headline: "Satın alma ihtiyaçlarınızı yapay zeka asistanımız belirlesin.",
+    text: "Satın alma asistanımız stoklarınızı, açık siparişlerinizi ve tüketim hızınızı inceleyerek hangi üründen ne zaman, ne kadar almanız gerektiğini hesaplar.",
+    benefits: [
+      "Geçmiş tüketimi mevsimsel değişimlerle ve üretim planınızla karşılaştırır.",
+      "Tedarikçilerin teslim sürelerini hesaba katarak sipariş tarihlerini önerir.",
+      "Stokta tükenme riski olan ürünleri ve yavaş hareket eden kalemleri işaretler.",
+      "Ürün, miktar ve önerilen sipariş tarihini gösteren bir satın alma listesi hazırlar."
+    ]
   },
   {
-    title: "Agentic AI (Otonom Yapay Zeka Ekipleri)",
+    title: "Yapay Zeka Ekibimiz",
     slug: "agentic-ai-otonom-yapay-zeka-ekipleri",
-    text: "İhtiyacınıza özel AI Agent’lar tasarlıyor, birbirleriyle entegre çalıştırıyor ve iş süreçlerinizi 7/24 otonom hale getiriyoruz.",
-    detail:
-      "Kobi AI, işletmenizin veri kaynaklarını ve karar akışlarını analiz ederek birlikte çalışan yapay zeka ajanları tasarlar. Bu ajanlar görevleri takip eder, karar önerileri üretir ve süreçleri insan kontrolünü koruyarak otomatikleştirir.",
-    benefits: ["Departmanlar arasında koordineli çalışan ajan ekipleri kurar", "7/24 takip ve aksiyon önerisi üretir", "Tekrarlı operasyon yükünü azaltır"]
+    headline: "Birbiriyle bağlantılı işleri yapay zeka ajanlarımız birlikte takip etsin.",
+    text: "Kobi AI bünyesinde çalışan asistanlarımız satış, üretim ve satın alma verilerinizi birlikte değerlendirir. Örneğin bir müşteri sipariş miktarını artırdığında her asistan kendi alanındaki değişikliği hesaplar.",
+    benefits: [
+      "Satış asistanımız yeni miktarı ve müşterinin istediği teslim tarihini belirler.",
+      "Üretim planlama asistanımız mevcut kapasitenin bu siparişe yetip yetmediğini inceler.",
+      "Satın alma asistanımız ek malzeme ihtiyacını hesaplar.",
+      "Yönetim asistanımız teslim tarihini etkileyen riskleri ve seçeneklerinizi özetler."
+    ]
   },
   {
-    title: "Yapay Zeka ile Teklif Asistanı",
+    title: "Teklif Hazırlama ve Takip",
     slug: "agentic-ai-teklif-asistani",
-    text: "Müşteriye özel hesaplamalar, anlık koşullar ve karmaşık değişkenlerle teklif süreçlerinizi hızlandıran Agentic AI destekli teklif asistanı.",
-    detail:
-      "Kobi AI Teklif Asistanı, ERP, stok, fiyat, iskonto, nakliye, marj, termin ve finansal verileri birlikte değerlendirerek müşteriye özel teklifleri hızlı ve hatasız hazırlamanıza yardımcı olur.",
-    benefits: ["Teklif taleplerine anında dönüş sağlar", "Karmaşık teklif hesaplamalarında hata riskini azaltır", "Satış sonrası takip ve onay süreçlerini destekler"]
+    headline: "Tekliflerinizi yapay zeka ajanlarımız hazırlasın.",
+    text: "Teklif asistanımız müşteri taleplerini inceler, maliyetlerinizi ve fiyatlandırma kurallarınızı dikkate alarak her müşteriye özel bir teklif hazırlar.",
+    benefits: [
+      "İstenen ürünleri, miktarları ve teslim koşullarını talep metninden çıkarır.",
+      "Stok durumunu kontrol eder, nakliye giderlerini ve müşteri indirimlerini hesaplar.",
+      "Fiyatları, teslim süresini ve ödeme koşullarını teklif belgesinde bir araya getirir.",
+      "Yanıt bekleyen teklifleri takip eder ve satış ekibinize hatırlatır."
+    ]
   },
   {
-    title: "İşletmenize Özel Akıllı Asistan",
+    title: "Müşteri İletişimi ve Satış Desteği",
     slug: "akilli-asistan",
-    sourceSlug: "yapay-zeka-asistani",
-    text: "Yapay zeka tabanlı chatbot müşteri sorularını anında yanıtlar, satış süreçlerini hızlandırır ve ekiplerin operasyonel yükünü azaltır.",
-    detail:
-      "Ürün, hizmet ve süreç bilgilerinizi öğrenen yapay zeka asistanı; müşterilerinizin ve ekiplerinizin sorularına günün her saati tutarlı cevaplar verebilir.",
-    benefits: ["7/24 müşteri iletişimi sağlar", "Tekrarlı soruları otomatik karşılar", "Satış ve destek ekiplerinin iş yükünü azaltır"]
+    headline: "Müşterilerinizin sorularını yapay zeka asistanımız yanıtlasın.",
+    text: "Müşteri iletişim asistanımız işletmeniz adına ürünleriniz, hizmetleriniz ve teslimat koşullarınız hakkında bilgi verir. Yanıtlarını paylaştığınız güncel bilgilere göre hazırlar.",
+    benefits: [
+      "Müşterinizin ihtiyacına uygun ürünleri karşılaştırır.",
+      "Stok durumunu ve beklenen teslim tarihini paylaşır.",
+      "Stokta bulunmayan ürünler için alternatifler önerir.",
+      "Satış taleplerini ve ekibinizin değerlendirmesi gereken soruları ilgili kişilere iletir."
+    ]
   },
   {
-    title: "Otomatik ve Koordine İş Akışları",
+    title: "Operasyon ve İş Takibi",
     slug: "is-akisi",
-    text: "Yazılımlarınızdan aldığı verilerle tüm iş süreçlerini uçtan uca planlar, takip eder ve yönlendirir. İş gücünüzü doğru yerde, doğru zamanda kullanmanızı sağlar.",
-    detail:
-      "Kobi AI iş akışı çözümleri; onay, takip, raporlama ve veri toplama gibi tekrarlı adımları otomatikleştirerek operasyonların daha tutarlı ilerlemesini sağlar.",
-    benefits: ["Tekrarlı işleri azaltır", "Süreç sahipliğini netleştirir", "Raporlama ve takip disiplinini artırır"]
+    headline: "Bekleyen işlerinizi yapay zeka asistanımız takip etsin.",
+    text: "Operasyon asistanımız görevlerin durumunu ve teslim tarihlerini takip eder. Bir iş geciktiğinde bundan etkilenecek diğer işleri de belirler.",
+    benefits: [
+      "Açık görevleri sorumlu kişiye ve önceliğe göre sıralar.",
+      "Yaklaşan teslim tarihlerini ilgili kişilere hatırlatır.",
+      "Onay bekleyen işleri ve gecikmeleri ekibinize bildirir.",
+      "Tamamlanan işleri ve bekleyen adımları bir durum raporunda özetler."
+    ]
   },
   {
-    title: "Dinamik Üretim Planlaması",
+    title: "Üretim Planlama",
     slug: "uretim-planlama",
-    text: "Üretim verilerini anlık değerlendirir, koşullar değiştiğinde planları saniyeler içinde günceller ve daha verimli üretim sağlar.",
-    detail:
-      "Üretim planlama ajanları, kapasite kullanımını, malzeme ihtiyaçlarını ve teslim tarihlerini analiz ederek daha isabetli planlama kararları alınmasına yardımcı olur.",
-    benefits: ["Teslim tarihi sapmalarını azaltır", "Kapasite ve stok dengesini izlenebilir hale getirir", "Planlama ekibine erken uyarı sinyalleri verir"]
+    headline: "Üretim planınızı yapay zeka asistanımız hazırlasın.",
+    text: "Üretim planlama asistanımız siparişlerinizi, makine kapasitenizi ve malzeme durumunuzu inceleyerek teslim tarihlerine göre üretim sırasını belirler.",
+    benefits: [
+      "Her sipariş için gereken süreyi ve kapasiteyi hesaplar.",
+      "Aynı makineyi gerektiren işlerdeki zaman çakışmalarını belirler.",
+      "Eksik malzemeleri ve gecikme riski taşıyan siparişleri bildirir.",
+      "Yeni bir sipariş geldiğinde üretim takvimini günceller ve değişen teslim tarihlerini gösterir."
+    ]
   },
   {
-    title: "Yapay Zeka Strateji ve Uygulama Danışmanlığı",
+    title: "Yapay Zeka Danışmanlığı",
     slug: "yapay-zeka-danismanligi",
-    text: "İhtiyacınıza özel yapay zeka çözümlerini belirler, uygulama sürecini uçtan uca yönetir ve teknolojiyi işinize değer katan araca dönüştürürüz.",
-    detail:
-      "Süreç analizi, veri hazırlığı, ajan tasarımı ve pilot uygulama adımlarını birlikte ele alarak yapay zeka yatırımının iş hedefleriyle uyumlu ilerlemesini sağlarız.",
-    benefits: ["Öncelikli kullanım alanlarını netleştirir", "Pilot projeleri ölçülebilir kılar", "Ekiplerin yapay zekayı benimsemesini kolaylaştırır"]
+    headline: "Hangi işleri yapay zeka asistanlarımıza bırakabilirsiniz?",
+    text: "Danışmanlarımız ekibinizle birlikte günlük işlerinizi inceler. En çok zaman alan görevleri, kullandığınız verileri ve ihtiyaç duyduğunuz sonuçları belirleyerek nereden başlayabileceğinizi önerir.",
+    benefits: [
+      "Tekrarlanan görevleri ve ekibinizin bu işlere ayırdığı süreyi belirleriz.",
+      "Asistanlarımızın hangi kayıtlarla çalışabileceğini değerlendiririz.",
+      "Öncelikli işleri ve ekibinizin onayını gerektiren adımları birlikte seçeriz.",
+      "Beklenen çıktıları ve sonuçları nasıl ölçeceğinizi içeren bir çalışma planı hazırlarız."
+    ]
   }
-];
-
-export const solutionPages = baseSolutionPages.map(({ sourceSlug, ...solution }) => ({
-  ...(solutionContentBySlug.get(sourceSlug ?? solution.slug) ?? {}),
-  ...solution,
-  href: `/${solution.slug}/`
-}));
+].map(service => ({ ...service, href: `/${service.slug}/` }));
 
 export const navItems = [
   { label: "Ana Sayfa", href: "/" },
@@ -81,7 +98,7 @@ export const navItems = [
     ]
   },
   {
-    label: "Çözümlerimiz",
+    label: "Hizmetlerimiz",
     href: "/cozumler/",
     children: solutionPages.map(({ title, href }) => ({ label: title, href }))
   },
@@ -128,7 +145,7 @@ export const techLogos = [
 
 const homeSolutionSlugs = new Set([
   "yapay-zeka-ile-satin-alma",
-  "agentic-ai-otonom-yapay-zeka-ekipleri",
+  "agentic-ai-teklif-asistani",
   "akilli-asistan",
   "is-akisi",
   "uretim-planlama",
@@ -140,60 +157,35 @@ export const solutions = solutionPages
   .map(({ title, slug, href, text }) => ({ title, slug, href, text }));
 
 export const whyItems = [
-  {
-    title: "Derin Uzmanlık, Güçlü Ekip",
-    text: "Yapay zeka, yazılım geliştirme ve kurumsal dönüşüm alanlarında 35 yılı aşkın tecrübe. 10’dan fazla sektörde, 500+ başarılı kurulum gerçekleştirmiş uzman kadro."
-  },
-  {
-    title: "Verinizden Güce Dönüşen Çözümler",
-    text: "SAP, Logo, Netsis gibi sistemlerdeki verileriniz, yapay zeka destekli analizlerle işletmenize özel katma değere dönüşür. Hazırdaki verinizle fark yaratın."
-  },
-  {
-    title: "Somut Katma Değer, Ölçülebilir Kazanç",
-    text: "Zaman, maliyet ve kârlılık avantajları sadece iddia değil, verilerle ispatlı. İşletmenizin performansını gerçek sonuçlarla ölçün."
-  }
+  { title: "Alanında uzman asistanlar", text: "Teklif asistanımız fiyatları hesaplarken üretim planlama asistanımız teslim tarihinin uygunluğunu kontrol eder." },
+  { title: "Mevcut kayıtlarınızla çalışıyoruz", text: "Asistanlarımız SAP, Logo veya Netsis gibi sistemlerden paylaştığınız sipariş, stok ve maliyet kayıtlarını kullanır." },
+  { title: "Değişiklikleri takip ediyoruz", text: "Bir teslimat geciktiğinde asistanlarımız etkilenen siparişleri belirler ve güncel planı ekibinize sunar." }
 ];
 
 export const discoveryItems = [
-  {
-    number: "01",
-    title: "Akıllı Sipariş",
-    text: "Doğru zamanda, doğru miktarda sipariş verin, optimum stokla çalışın."
-  },
-  {
-    number: "02",
-    title: "Akıllı Üretim",
-    text: "Daha hızlı planlama, daha az hata, maksimum verimlilik sağlayın."
-  },
-  {
-    number: "03",
-    title: "Yüksek Karlılık",
-    text: "Akıllı fiyatlama ve gerçek maliyet analizi ile maksimum karlılığa ulaşın."
-  },
-  {
-    number: "04",
-    title: "Sürdürülebilirlik",
-    text: "Verimliliği artırarak uzun vadeli başarıyı garanti altına alın."
-  }
+  { number: "01", title: "İhtiyacınızı anlatın", text: "Ekibinizin zamanını alan işleri ve hangi sonuçlara ihtiyaç duyduğunuzu birlikte belirleyelim." },
+  { number: "02", title: "Verileri belirleyelim", text: "Asistanlarımızın görevleri için hangi kayıtları paylaşacağınızı netleştirelim." },
+  { number: "03", title: "Asistanlarımız çalışsın", text: "Yapay zeka ajanlarımız kayıtlarınızı incelesin, hesaplamaları yapsın ve sonuçları hazırlasın." },
+  { number: "04", title: "Sonuçları takip edin", text: "Asistanlarımız listeleri, teklifleri ve planları ekibinize sunsun, değişiklikleri bildirsin." }
 ];
 
 export const yesQuestions = [
-  "Satışı değişken ürünlere uygun çözümünüz var mı?",
-  "Farklı tedarikçilerden farklı periyotlarda sipariş verilmesine uygun çözümünüz var mı?",
-  "Talepteki ani değişimlere uyum sağlayan çözümünüz var mı?",
-  "Üretim planlamaya bakarak satın alma planlayan çözümünüz var mı?",
-  "Son aşamaya gelmiş satış tekliflerine bakarak satın alma planlayan çözümünüz var mı?",
-  "Hangi ürün, hangi müşteriye, hangi fiyatla satılmalı?",
-  "Piyasa koşulları, faizler, kur riski arttığında buna uygun fiyatlama?",
-  "Rekabet koşullarına uygun fiyatlama?",
-  "Stokta ne zaman, ne kadar bulunmalı?",
-  "Hangi ürün için ne zaman sipariş verilmeli?",
-  "Fazla stok yükünden nasıl kurtulurum?",
-  "Eksik ürün nedeniyle müşteri kaybetmemek için ne yapmalıyım?",
-  "Hangi ürün, hangi müşteriye, hangi fiyatla satılmalı?",
-  "Piyasa koşulları, faizler, kur riski arttığında buna uygun fiyatlama?",
-  "Rekabet koşullarına uygun fiyatlama?",
-  "Müşteri bazında risk analizi?"
+  "Bu hafta hangi ürünlerden ne kadar almalıyız?",
+  "Hangi stoklar bir sonraki teslimattan önce tükenecek?",
+  "Hangi ürünler depoda uzun süredir bekliyor?",
+  "Tedarikçimiz gecikirse hangi siparişler etkilenir?",
+  "Yeni bir sipariş için ne kadar malzeme gerekiyor?",
+  "Hangi müşterilerimiz teklif bekliyor?",
+  "Nakliye gideri teklif fiyatını nasıl etkiler?",
+  "Hangi tekliflere henüz yanıt gelmedi?",
+  "Bugün hangi siparişleri üretime almalıyız?",
+  "Hangi makinelerde kapasite sorunu var?",
+  "Acil bir sipariş üretim takvimini nasıl değiştirir?",
+  "Hangi teslimatlarda gecikme riski var?",
+  "Stokta olmayan ürünün yerine ne önerebiliriz?",
+  "Hangi müşteri talepleri yanıt bekliyor?",
+  "Hangi işler onay aşamasında bekliyor?",
+  "Bu hafta hangi görevlerin süresi doluyor?"
 ];
 
 export const testimonials = [

@@ -5,21 +5,20 @@ import { fallbackBlogImage, homeBlogPosts } from "../data/blog";
 
 const questionColumns = [yesQuestions.slice(0, 8), yesQuestions.slice(8)];
 ---
-<BaseLayout title="Kobi AI | Şirketler İçin Yapay Zeka Çözümleri">
+<BaseLayout title="Kobi AI | İşletmeler İçin Yapay Zeka Hizmetleri">
   <section class="hero">
     <div class="hero-copy">
-      <p class="eyebrow">Agentic AI ile operasyonel dönüşüm</p>
-      <h1>KOBİ'ler için yapay zeka ajanları</h1>
+      <p class="eyebrow">KOBİ’ler için yapay zeka hizmetleri</p>
+      <h1>İşlerinizi yapay zeka asistanlarımıza bırakın</h1>
       <p>
-        Muhasebe, finans, satış, satın alma, üretim ve operasyon süreçlerinize birlikte
-        çalışan yapay zeka ajanları ekleyin.
+        Satın alma ihtiyaçlarınızı yapay zeka asistanımız belirlesin. Tekliflerinizi yapay zeka ajanlarımız hazırlasın, üretim planınızı güncellesin.
       </p>
       <div class="hero-actions">
-        <a class="button primary" href="#iletisim">Demo Planla</a>
-        <a class="button ghost" href="#cozumler">Çözümleri İncele</a>
+        <a class="button primary" href="#iletisim">İhtiyacınızı Anlatın</a>
+        <a class="button ghost" href="#cozumler">Hizmetlerimizi İnceleyin</a>
       </div>
     </div>
-    <div class="hero-visual" aria-label="Agentic AI ajan ağı">
+    <div class="hero-visual" aria-label="Kobi AI bünyesinde çalışan yapay zeka ajanlarımız">
       <img
         src="/assets/images/agentic-ai-bg.webp"
         alt=""
@@ -29,7 +28,7 @@ const questionColumns = [yesQuestions.slice(0, 8), yesQuestions.slice(8)];
         fetchpriority="high"
         decoding="async"
       />
-      <div class="agent-core">Agentic AI</div>
+      <div class="agent-core">Kobi AI</div>
       {agents.map((agent, index) => <span class={`agent-node node-${index + 1}`}>{agent}</span>)}
     </div>
   </section>
@@ -38,31 +37,27 @@ const questionColumns = [yesQuestions.slice(0, 8), yesQuestions.slice(8)];
     <div class="narrow-copy">
       <h2>Ne Yapıyoruz?</h2>
       <p>
-        Yapay Zeka asistanlarını işinize adapte ederek stok, karlılık, pazarlama, satış,
-        operasyon ve süreç yönetimi gibi tüm işleyişinizi etkileyecek konularda şirketinizi
-        verimli hale getiriyoruz.
+        Kobi AI bünyesinde çalışan yapay zeka asistanlarımız günlük işlerinizi takip eder. Örneğin yeni bir sipariş geldiğinde stoklarınızı kontrol eder, eksik malzemeleri belirler ve satın alma listenizi hazırlar.
       </p>
     </div>
   </section>
 
   <section class="focus-band">
     <div class="narrow-copy">
-      <h2>Odaklandığımız Teknoloji ve İş Alanları</h2>
+      <h2>Asistanlarımız sizin için neler yapabilir?</h2>
       <p>
-        İşletmenizin operasyonel verimliliğini artırmak ve kârlılığınızı en üst düzeye çıkarmak
-        için yapay zekanın gücünü kullanıyoruz. Tedarik zincirinden müşteri ilişkilerine kadar her
-        alanda, veriye dayalı ve akıllı çözümlerle sürdürülebilir büyümenizi sağlıyoruz.
+        Müşterilerinizin sorularını yanıtlamaktan geciken işleri bildirmeye kadar, ekibinizin zamanını alan görevleri inceleyin.
       </p>
     </div>
   </section>
 
-  <section class="solution-panel" id="cozumler" aria-label="Çözüm alanları">
+  <section class="solution-panel" id="cozumler" aria-label="Hizmetlerimiz">
     <div class="solution-grid">
       {solutions.map((item) => (
         <a class="solution-card solution-link" href={item.href}>
           <h3>{item.title}</h3>
           <p>{item.text}</p>
-          <strong>Çözüm Mimarisini Görüntüle →</strong>
+          <strong>Hizmeti İnceleyin →</strong>
         </a>
       ))}
     </div>
@@ -83,10 +78,7 @@ const questionColumns = [yesQuestions.slice(0, 8), yesQuestions.slice(8)];
       <div class="why-copy">
         <h2>Neden KOBİ AI?</h2>
         <p>
-          Biz, Kobi Ai olarak, yapay zekayı sadece bir teknoloji olarak görmüyoruz; onu işletmenizin
-          kârlılığını ve verimliliğini artıran stratejik bir güce dönüştürüyoruz. Sizi rakiplerinizden
-          ayıracak ve pazarınızda lider yapacak bir ortak arıyorsanız, doğru yerdesiniz. Çünkü biz size
-          üç temel değer sunuyoruz:
+          Yapay zeka asistanlarımız birlikte çalışır. Satış ekibiniz bir müşteriye teslim tarihi verirken üretim kapasitenizi ve malzeme durumunuzu da hesaba katabilir.
         </p>
       </div>
       <div class="why-stack">
@@ -103,7 +95,7 @@ const questionColumns = [yesQuestions.slice(0, 8), yesQuestions.slice(8)];
   <section class="discovery-section">
     <div class="section-head">
       <p class="eyebrow">Kobi AI</p>
-      <h2>İşiniz İçin Doğru Çözüm Nedir Birlikte Keşfedelim!</h2>
+      <h2>Nasıl çalışıyoruz?</h2>
     </div>
     <div class="discovery-grid">
       {discoveryItems.map((item) => (
@@ -118,7 +110,7 @@ const questionColumns = [yesQuestions.slice(0, 8), yesQuestions.slice(8)];
 
   <section class="questions-section">
     <div class="section-head">
-      <h2>Cevabı "Evet" Olan Sorular</h2>
+      <h2>Asistanlarımız hangi soruları yanıtlar?</h2>
     </div>
     <div class="questions-grid">
       {questionColumns.map((column, columnIndex) => (
@@ -126,8 +118,8 @@ const questionColumns = [yesQuestions.slice(0, 8), yesQuestions.slice(8)];
           {column.map((question) => <p>{question}</p>)}
           {columnIndex === 1 && (
             <div class="answer-card">
-              <span>Bu Soruların Cevabını Artık</span>
-              <strong>Veri ve Yapay Zeka ile Veriyoruz</strong>
+              <span>Bu soruları</span>
+              <strong>yapay zeka asistanlarımız verilerinizi inceleyerek yanıtlar.</strong>
             </div>
           )}
         </div>
@@ -167,7 +159,7 @@ const questionColumns = [yesQuestions.slice(0, 8), yesQuestions.slice(8)];
   <section class="blog-preview">
     <div class="section-head">
       <p class="eyebrow">Blog</p>
-      <h2>Yapay zeka çözümleriyle ilgili içgörüler</h2>
+      <h2>İş hayatında yapay zeka</h2>
     </div>
     <div class="home-blog-slider" aria-label="Blog yazıları">
       <div class="home-blog-track">
