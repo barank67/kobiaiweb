@@ -474,6 +474,11 @@ img {
   border: 0;
 }
 
+.media-embed.podcast-embed {
+  aspect-ratio: auto;
+  height: 352px;
+}
+
 .article-audio {
   width: 100%;
   margin-top: 28px;

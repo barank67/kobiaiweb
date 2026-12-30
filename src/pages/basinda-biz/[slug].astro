@@ -64,7 +64,7 @@ const jsonLd = {
       post.content.split(/\n+/).filter(Boolean).map((paragraph) => <p>{paragraph}</p>)
     )}
     {post.embedUrl && (
-      <div class="media-embed">
+      <div class:list={["media-embed", { "podcast-embed": post.embedUrl.startsWith("https://open.spotify.com/embed/") }]}>
         <iframe
           src={post.embedUrl}
           title={post.title}
